@@ -128,7 +128,7 @@ spec:
               interval: 5m
               conditions: ["[STATUS] == 200"]
           dashboards:
-            - { key: home-ops, title: Status, visibility: public, groups: [sites], defaultRange: 7d }
+            - { key: home-ops, title: Status, visibility: public, groups: [sites], endpoints: [aquila-website, aquila-community], defaultRange: 7d }
             - { key: cluster, title: Cluster, visibility: private, groups: [sites, cluster] }
         - key: aquila
           hosts: [status.aquilahosting.com]
@@ -183,6 +183,18 @@ spec:
               conditions:
                 - "[STATUS] == 200"
                 - "[BODY] == ok"
+                - "[CERTIFICATE_EXPIRATION] > 168h"
+              alerts:
+                - type: discord
+            - key: aquila-community
+              name: Community
+              group: aquilahosting.com
+              url: https://community.aquilahosting.com
+              interval: 2m
+              failureThreshold: 3
+              successThreshold: 2
+              conditions:
+                - "[STATUS] == 200"
                 - "[CERTIFICATE_EXPIRATION] > 168h"
               alerts:
                 - type: discord
