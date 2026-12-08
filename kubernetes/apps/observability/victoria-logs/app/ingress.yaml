@@ -1,0 +1,15 @@
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: logs
+spec:
+  ingressClassName: tailscale
+  defaultBackend:
+    service:
+      name: victoria-logs
+      port:
+        number: 9428
+  tls:
+    - hosts:
+        - logs
