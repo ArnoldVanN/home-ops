@@ -11,6 +11,9 @@ spec:
   values:
     server:
       fullnameOverride: victoria-logs
+      service:
+        # Non-headless so the tailscale ingress has a valid backend
+        clusterIP: ""
       retentionPeriod: 14d
       retentionDiskSpaceUsage: 5GiB
       persistentVolume:
