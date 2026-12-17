@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Secret
+metadata:
+  name: seer-admin
+stringData:
+  username: ENC[AES256_GCM,data:22/oInw=,iv:Mrvo4H+1Q4i3LLqekMxRZW9Sfh6YEFFF2YXI5xDJyfk=,tag:PvurHMPsZWTlL7Pu1xIgXQ==,type:str]
+  password: ENC[AES256_GCM,data:ENUvkESW/JlCsCW8LtupMedBqCZ9C7qEocVRf/lG5NE=,iv:j1zONvfAFKSD8RnjePzf9qrNDRlyDl57bSTl+t/aJRE=,tag:wVCAASIC+GFfVvt0UlGM8w==,type:str]
+sops:
+  age:
+    - recipient: age1ldm2ctv52flevsqtyk67vdedhvdksqp0n0gh4heu4xt8u3prhv9sc8dpgw
+      enc: |
+        -----BEGIN AGE ENCRYPTED FILE-----
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBKYXZyRXJsT3RhdWhuRXBW
+        U2ZSckpuRUxNL25mc2hqMW1ERUNIc2lGTEZjCk1QaVZGMDBGellTL1B3WlBkNzZo
+        emJ0ZG5iSmpTbHI3b2p2b2hXcnZzYlEKLS0tIHBKMzFzaS9DQk56c211c2JkSWM4
+        L0NRYjQzcktPVTZEdURvMGUwTGlGQncKhiVALTEhwv1KJD+/nRuR14Hdn361hWfJ
+        hRp3cNLlz5CiwmcXgEDyO7fSjHbmmCzHciMSN0poqs1EXJQfP96KOw==
+        -----END AGE ENCRYPTED FILE-----
+  lastmodified: "2026-12-17T16:33:59Z"
+  mac: ENC[AES256_GCM,data:MXQq5S+SlqhcTaz/OtpqNVvHMrJC6BmC2uMXBQ5cMvan+8WUPikeXBwlwuBGnOLzfYRTmoPWigH9CaFzdw2644d+qVBdkhTWyo+424Mnd+znGXEzy+p9Cp4JHdLV7T05hyZP0z2u5aBJozySXEzIoDt5eqgba2xgjVkR0uiSSAU=,iv:oJQrxCO5NaSfRLkq0+Yr16zWmEVJtWsjcSm6bfqqq3w=,tag:2uiuSjHNiny3/lcatzhJOg==,type:str]
+  encrypted_regex: ^(data|stringData)$
+  mac_only_encrypted: true
+  version: 3.11.0

@@ -29,6 +29,8 @@ spec:
               name: discord-webhook
               key: address
     auth:
+      admin:
+        existingSecret: seer-admin
       oidc:
         issuer: https://auth.arnovannieuwenhuyzen.com/application/o/seer/
         clientId: seer
