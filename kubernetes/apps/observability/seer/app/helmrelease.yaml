@@ -75,7 +75,6 @@ spec:
           endpoints:
             - key: arnovannieuwenhuyzen-com
               name: arnovannieuwenhuyzen.com
-              group: sites
               url: https://arnovannieuwenhuyzen.com
               interval: 5m
               failureThreshold: 3
@@ -87,7 +86,6 @@ spec:
                 - type: discord
             - key: greetvandewynckele-com
               name: greetvandewynckele.com
-              group: sites
               url: https://greetvandewynckele.com
               interval: 5m
               failureThreshold: 3
@@ -99,7 +97,6 @@ spec:
                 - type: discord
             - key: seer-arnovannieuwenhuyzen-com
               name: seer.arnovannieuwenhuyzen.com
-              group: sites
               url: https://seer.arnovannieuwenhuyzen.com/docs
               interval: 5m
               failureThreshold: 3
@@ -110,28 +107,35 @@ spec:
               alerts:
                 - type: discord
             - key: portfolio
-              group: cluster
               url: http://portfolio-svc.web.svc.cluster.local
               interval: 1m
               conditions: ["[STATUS] == 200"]
             - key: greetvandewynckele
-              group: cluster
               url: http://greetvandewynckele-svc.web.svc.cluster.local
               interval: 1m
               conditions: ["[STATUS] == 200"]
             - key: seer-docs
-              group: cluster
               url: http://seer-docs-svc.web.svc.cluster.local
               interval: 1m
               conditions: ["[STATUS] == 200"]
             - key: flux
-              group: cluster
               url: http://flux-operator.flux-system.svc.cluster.local:9080
               interval: 5m
               conditions: ["[STATUS] == 200"]
           dashboards:
-            - { key: home-ops, title: Status, visibility: public, groups: [sites], endpoints: [aquila-website, aquila-community], defaultRange: 7d }
-            - { key: cluster, title: Cluster, visibility: private, groups: [sites, cluster] }
+            - key: home-ops
+              title: Status
+              visibility: public
+              defaultRange: 7d
+              sections:
+                - { title: sites, endpoints: [arnovannieuwenhuyzen-com, greetvandewynckele-com, seer-arnovannieuwenhuyzen-com] }
+                - { title: aquilahosting.com, endpoints: [aquila-website, aquila-community] }
+            - key: cluster
+              title: Cluster
+              visibility: private
+              sections:
+                - { title: sites, endpoints: [arnovannieuwenhuyzen-com, greetvandewynckele-com, seer-arnovannieuwenhuyzen-com] }
+                - { title: cluster, endpoints: [portfolio, greetvandewynckele, seer-docs, flux] }
         - key: aquila
           hosts: [status.aquilahosting.com]
           ui:
@@ -165,7 +169,6 @@ spec:
           endpoints:
             - key: aquila-website
               name: Website
-              group: aquilahosting.com
               url: https://aquilahosting.com
               interval: 2m
               failureThreshold: 3
@@ -177,7 +180,6 @@ spec:
                 - type: discord
             - key: aquila-api
               name: API
-              group: aquilahosting.com
               url: https://api.aquilahosting.com/health
               interval: 2m
               failureThreshold: 3
@@ -190,7 +192,6 @@ spec:
                 - type: discord
             - key: aquila-community
               name: Community
-              group: aquilahosting.com
               url: https://community.aquilahosting.com
               interval: 2m
               failureThreshold: 3
@@ -201,4 +202,9 @@ spec:
               alerts:
                 - type: discord
           dashboards:
-            - { key: aquila, title: Status, visibility: public, groups: [aquilahosting.com], defaultRange: 7d }
+            - key: aquila
+              title: Status
+              visibility: public
+              defaultRange: 7d
+              sections:
+                - { title: aquilahosting.com, endpoints: [aquila-website, aquila-api, aquila-community] }
