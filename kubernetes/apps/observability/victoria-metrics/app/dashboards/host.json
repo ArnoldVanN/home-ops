@@ -1,0 +1,88 @@
+{
+  "title": "Pi host",
+  "rows": [
+    {
+      "title": "Overview",
+      "panels": [
+        {
+          "title": "CPU usage",
+          "unit": "%",
+          "width": 6,
+          "expr": ["100 * (1 - avg(rate(node_cpu_seconds_total{job=\"node-exporter\",mode=\"idle\"})))"],
+          "alias": ["CPU"]
+        },
+        {
+          "title": "Memory usage",
+          "unit": "%",
+          "width": 6,
+          "expr": ["100 * (1 - sum(node_memory_MemAvailable_bytes{job=\"node-exporter\"}) / sum(node_memory_MemTotal_bytes{job=\"node-exporter\"}))"],
+          "alias": ["Memory"]
+        },
+        {
+          "title": "Load average",
+          "description": "Processes running or waiting for a CPU. A load above the core count means work is queueing.",
+          "width": 6,
+          "expr": [
+            "node_load1{job=\"node-exporter\"}",
+            "node_load5{job=\"node-exporter\"}",
+            "node_load15{job=\"node-exporter\"}",
+            "count(node_cpu_seconds_total{job=\"node-exporter\",mode=\"idle\"})"
+          ],
+          "alias": ["1 min", "5 min", "15 min", "CPU cores"]
+        },
+        {
+          "title": "CPU temperature",
+          "description": "The Pi throttles its CPU from around 80 °C.",
+          "unit": "°C",
+          "width": 6,
+          "expr": ["node_thermal_zone_temp{job=\"node-exporter\",type=\"cpu-thermal\"}"],
+          "alias": ["CPU"]
+        }
+      ]
+    },
+    {
+      "title": "SD card",
+      "panels": [
+        {
+          "title": "Disk usage",
+          "unit": "%",
+          "width": 4,
+          "expr": ["100 * (1 - node_filesystem_avail_bytes{job=\"node-exporter\",mountpoint=\"/\"} / node_filesystem_size_bytes{job=\"node-exporter\",mountpoint=\"/\"})"],
+          "alias": ["/"]
+        },
+        {
+          "title": "Free space",
+          "unit": "GiB",
+          "width": 4,
+          "expr": ["node_filesystem_avail_bytes{job=\"node-exporter\",mountpoint=\"/\"} / 2^30"],
+          "alias": ["/"]
+        },
+        {
+          "title": "Disk throughput",
+          "unit": "MiB/s",
+          "width": 4,
+          "expr": [
+            "rate(node_disk_read_bytes_total{job=\"node-exporter\",device=\"mmcblk0\"}) / 2^20",
+            "rate(node_disk_written_bytes_total{job=\"node-exporter\",device=\"mmcblk0\"}) / 2^20"
+          ],
+          "alias": ["read", "write"]
+        }
+      ]
+    },
+    {
+      "title": "Network",
+      "panels": [
+        {
+          "title": "Network traffic",
+          "unit": "KiB/s",
+          "width": 12,
+          "expr": [
+            "rate(node_network_receive_bytes_total{job=\"node-exporter\",device=~\"eth0|wlan0|tailscale0\"}) / 1024",
+            "rate(node_network_transmit_bytes_total{job=\"node-exporter\",device=~\"eth0|wlan0|tailscale0\"}) / 1024"
+          ],
+          "alias": ["{{device}} in", "{{device}} out"]
+        }
+      ]
+    }
+  ]
+}

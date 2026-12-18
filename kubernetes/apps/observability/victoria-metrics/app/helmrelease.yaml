@@ -15,6 +15,19 @@ spec:
         # Non-headless so the tailscale ingress has a valid backend
         clusterIP: ""
       retentionPeriod: 30d
+      extraArgs:
+        envflag.enable: true
+        envflag.prefix: VM_
+        loggerFormat: json
+        vmui.customDashboardsPath: /dashboards
+      extraVolumes:
+        - name: dashboards
+          configMap:
+            name: vmui-dashboards
+      extraVolumeMounts:
+        - name: dashboards
+          mountPath: /dashboards
+          readOnly: true
       persistentVolume:
         size: 10Gi
       resources:
@@ -35,8 +48,33 @@ spec:
               - source_labels: [__meta_kubernetes_service_name]
                 regex: seer-metrics
                 action: keep
+              - source_labels: [__meta_kubernetes_endpoint_port_name]
+                regex: ops
+                action: keep
               - source_labels: [__meta_kubernetes_pod_name]
                 target_label: pod
+          # The chart's annotation job lacks honor_labels, which would rename kube-state-metrics' namespace and pod labels
+          - job_name: kube-state-metrics
+            honor_labels: true
+            kubernetes_sd_configs:
+              - role: endpoints
+                namespaces:
+                  names: [observability]
+            relabel_configs:
+              - source_labels: [__meta_kubernetes_service_name]
+                regex: kube-state-metrics
+                action: keep
+          - job_name: node-exporter
+            kubernetes_sd_configs:
+              - role: endpoints
+                namespaces:
+                  names: [observability]
+            relabel_configs:
+              - source_labels: [__meta_kubernetes_service_name]
+                regex: node-exporter
+                action: keep
+              - source_labels: [__meta_kubernetes_pod_node_name]
+                target_label: node
 ---
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
@@ -49,6 +87,7 @@ spec:
   interval: 1h
   values:
     fullnameOverride: node-exporter
+    prometheusScrape: false
     resources:
       requests:
         cpu: 10m
@@ -67,6 +106,7 @@ spec:
   interval: 1h
   values:
     fullnameOverride: kube-state-metrics
+    prometheusScrape: false
     resources:
       requests:
         cpu: 10m

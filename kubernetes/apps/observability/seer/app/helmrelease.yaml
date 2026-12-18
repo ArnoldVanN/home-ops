@@ -38,9 +38,10 @@ spec:
         allowedGroups: [authentik Admins]
         name: authentik
     config:
-      alerting:
-        discord:
-          webhookUrl: ${DISCORD_WEBHOOK_URL}
+      alertTargets:
+        - key: discord
+          type: discord
+          url: ${DISCORD_WEBHOOK_URL}
       sites:
         - key: home-ops
           hosts: [status.arnovannieuwenhuyzen.com]
@@ -83,7 +84,7 @@ spec:
                 - "[STATUS] == 200"
                 - "[CERTIFICATE_EXPIRATION] > 168h"
               alerts:
-                - type: discord
+                - target: discord
             - key: greetvandewynckele-com
               name: greetvandewynckele.com
               url: https://greetvandewynckele.com
@@ -94,7 +95,7 @@ spec:
                 - "[STATUS] == 200"
                 - "[CERTIFICATE_EXPIRATION] > 168h"
               alerts:
-                - type: discord
+                - target: discord
             - key: seer-arnovannieuwenhuyzen-com
               name: seer.arnovannieuwenhuyzen.com
               url: https://seer.arnovannieuwenhuyzen.com/docs
@@ -105,7 +106,7 @@ spec:
                 - "[STATUS] == 200"
                 - "[CERTIFICATE_EXPIRATION] > 168h"
               alerts:
-                - type: discord
+                - target: discord
             - key: portfolio
               url: http://portfolio-svc.web.svc.cluster.local
               interval: 1m
@@ -177,7 +178,7 @@ spec:
                 - "[STATUS] == 200"
                 - "[CERTIFICATE_EXPIRATION] > 168h"
               alerts:
-                - type: discord
+                - target: discord
             - key: aquila-api
               name: API
               url: https://api.aquilahosting.com/health
@@ -189,7 +190,7 @@ spec:
                 - "[BODY] == ok"
                 - "[CERTIFICATE_EXPIRATION] > 168h"
               alerts:
-                - type: discord
+                - target: discord
             - key: aquila-community
               name: Community
               url: https://community.aquilahosting.com
@@ -200,7 +201,7 @@ spec:
                 - "[STATUS] == 200"
                 - "[CERTIFICATE_EXPIRATION] > 168h"
               alerts:
-                - type: discord
+                - target: discord
           dashboards:
             - key: aquila
               title: Status

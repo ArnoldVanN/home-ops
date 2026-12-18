@@ -1,0 +1,123 @@
+{
+  "title": "Workloads",
+  "rows": [
+    {
+      "title": "By namespace",
+      "panels": [
+        {
+          "title": "CPU by namespace",
+          "description": "1 core is one CPU core fully busy.",
+          "unit": "cores",
+          "width": 6,
+          "expr": [
+            "sum(rate(container_cpu_usage_seconds_total{container!=\"\"})) by (namespace)"
+          ],
+          "alias": [
+            "{{namespace}}"
+          ]
+        },
+        {
+          "title": "Memory by namespace",
+          "unit": "MiB",
+          "width": 6,
+          "expr": [
+            "sum(container_memory_working_set_bytes{container!=\"\"}) by (namespace) / 2^20"
+          ],
+          "alias": [
+            "{{namespace}}"
+          ]
+        },
+        {
+          "title": "Network by namespace",
+          "unit": "KiB/s",
+          "width": 6,
+          "expr": [
+            "sum(rate(container_network_receive_bytes_total{interface=\"eth0\"})) by (namespace) / 1024",
+            "sum(rate(container_network_transmit_bytes_total{interface=\"eth0\"})) by (namespace) / 1024"
+          ],
+          "alias": [
+            "{{namespace}} in",
+            "{{namespace}} out"
+          ]
+        },
+        {
+          "title": "Running pods by namespace",
+          "unit": "pods",
+          "width": 6,
+          "expr": [
+            "sum(kube_pod_status_phase{job=\"kube-state-metrics\",phase=\"Running\"}) by (namespace)"
+          ],
+          "alias": [
+            "{{namespace}}"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Heaviest pods",
+      "panels": [
+        {
+          "title": "Top 10 pods by CPU",
+          "unit": "cores",
+          "width": 6,
+          "expr": [
+            "topk_max(10, sum(rate(container_cpu_usage_seconds_total{container!=\"\"})) by (namespace, pod))"
+          ],
+          "alias": [
+            "{{namespace}}/{{pod}}"
+          ]
+        },
+        {
+          "title": "Top 10 pods by memory",
+          "unit": "MiB",
+          "width": 6,
+          "expr": [
+            "topk_max(10, sum(container_memory_working_set_bytes{container!=\"\"}) by (namespace, pod)) / 2^20"
+          ],
+          "alias": [
+            "{{namespace}}/{{pod}}"
+          ]
+        },
+        {
+          "title": "Memory vs limit",
+          "description": "Containers above 100% get OOM-killed. Only containers with a memory limit are shown.",
+          "unit": "%",
+          "width": 12,
+          "expr": [
+            "topk_max(10, 100 * sum(container_memory_working_set_bytes{container!=\"\"}) by (namespace, pod, container) / sum(kube_pod_container_resource_limits{job=\"kube-state-metrics\",resource=\"memory\"}) by (namespace, pod, container))"
+          ],
+          "alias": [
+            "{{namespace}}/{{pod}}/{{container}}"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Problems",
+      "panels": [
+        {
+          "title": "Container restarts",
+          "width": 6,
+          "expr": [
+            "sum(increase(kube_pod_container_status_restarts_total{job=\"kube-state-metrics\"})) by (namespace, pod) > 0"
+          ],
+          "alias": [
+            "{{namespace}}/{{pod}}"
+          ]
+        },
+        {
+          "title": "Pods not running",
+          "description": "Pods stuck in Pending, Failed or Unknown.",
+          "unit": "pods",
+          "width": 6,
+          "expr": [
+            "sum(kube_pod_status_phase{job=\"kube-state-metrics\",phase=~\"Pending|Failed|Unknown\"}) by (namespace, phase) > 0"
+          ],
+          "alias": [
+            "{{namespace}} {{phase}}"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Web traffic",
+  "rows": [
+    {
+      "title": "Traefik",
+      "panels": [
+        {
+          "title": "Requests by service",
+          "unit": "req/s",
+          "width": 6,
+          "expr": ["label_replace(sum(rate(traefik_service_requests_total)) by (service), \"service\", \"$1\", \"service\", \"(.*)@kubernetes\")"],
+          "alias": ["{{service}}"]
+        },
+        {
+          "title": "Server errors (5xx) by service",
+          "description": "Empty means no service returned a 5xx response.",
+          "unit": "req/s",
+          "width": 6,
+          "expr": ["label_replace(sum(rate(traefik_service_requests_total{code=~\"5..\"})) by (service), \"service\", \"$1\", \"service\", \"(.*)@kubernetes\") > 0"],
+          "alias": ["{{service}}"]
+        },
+        {
+          "title": "Response time (p95)",
+          "description": "95% of requests finished faster than this.",
+          "unit": "ms",
+          "width": 6,
+          "expr": ["label_replace(histogram_quantile(0.95, sum(rate(traefik_service_request_duration_seconds_bucket)) by (service, le)), \"service\", \"$1\", \"service\", \"(.*)@kubernetes\") * 1000"],
+          "alias": ["{{service}}"]
+        },
+        {
+          "title": "Responses by status code",
+          "unit": "req/s",
+          "width": 6,
+          "expr": ["sum(rate(traefik_service_requests_total)) by (code)"],
+          "alias": ["{{code}}"]
+        },
+        {
+          "title": "Bandwidth served",
+          "unit": "KiB/s",
+          "width": 6,
+          "expr": ["label_replace(sum(rate(traefik_service_responses_bytes_total)) by (service), \"service\", \"$1\", \"service\", \"(.*)@kubernetes\") / 1024"],
+          "alias": ["{{service}}"]
+        },
+        {
+          "title": "Open connections",
+          "width": 6,
+          "expr": ["sum(traefik_open_connections) by (entrypoint)"],
+          "alias": ["{{entrypoint}}"]
+        }
+      ]
+    }
+  ]
+}

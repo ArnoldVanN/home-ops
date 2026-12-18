@@ -1,0 +1,38 @@
+{
+  "title": "Uptime",
+  "rows": [
+    {
+      "title": "Seer endpoints",
+      "panels": [
+        {
+          "title": "Endpoint status",
+          "description": "1 is up, 0 is down.",
+          "width": 6,
+          "expr": ["seer_endpoint_up"],
+          "alias": ["{{key}}"]
+        },
+        {
+          "title": "Availability over the last 24h",
+          "unit": "%",
+          "width": 6,
+          "expr": ["100 * sum(increase(seer_checks_total{success=\"true\"}[1d])) by (key) / sum(increase(seer_checks_total[1d])) by (key)"],
+          "alias": ["{{key}}"]
+        },
+        {
+          "title": "Response time",
+          "unit": "ms",
+          "width": 6,
+          "expr": ["seer_endpoint_response_seconds * 1000"],
+          "alias": ["{{key}}"]
+        },
+        {
+          "title": "Failed checks",
+          "description": "Empty means every check succeeded.",
+          "width": 6,
+          "expr": ["sum(increase(seer_checks_total{success=\"false\"})) by (key) > 0"],
+          "alias": ["{{key}}"]
+        }
+      ]
+    }
+  ]
+}

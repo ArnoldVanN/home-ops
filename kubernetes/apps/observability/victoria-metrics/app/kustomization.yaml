@@ -5,3 +5,13 @@ resources:
   - ./ocirepository.yaml
   - ./helmrelease.yaml
   - ./ingress.yaml
+configMapGenerator:
+  - name: vmui-dashboards
+    files:
+      - ./dashboards/host.json
+      - ./dashboards/workloads.json
+      - ./dashboards/uptime.json
+      - ./dashboards/traffic.json
+generatorOptions:
+  # vmui rereads the directory on each page load, so a stable name lets edits apply without a pod restart
+  disableNameSuffixHash: true
