@@ -19,7 +19,7 @@ spec:
       namespace: web
       repository: ghcr.io/arnoldvann/seer-docs
       host: seer.arnovannieuwenhuyzen.com
-      tag: main-04decc1-1797699331 # {"$imagepolicy": "flux-system:seer-docs:tag"}
+      tag: main-24f6070-1797702936 # {"$imagepolicy": "flux-system:seer-docs:tag"}
   resources:
     - apiVersion: apps/v1
       kind: Deployment
