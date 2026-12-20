@@ -130,7 +130,7 @@ spec:
               defaultRange: 7d
               sections:
                 - { title: sites, endpoints: [arnovannieuwenhuyzen-com, greetvandewynckele-com, seer-arnovannieuwenhuyzen-com] }
-                - { title: aquilahosting.com, endpoints: [aquila-website, aquila-community] }
+                - { title: aquilahosting.com, endpoints: [aquila/aquila-website, aquila/aquila-community] }
             - key: cluster
               title: Cluster
               visibility: private
