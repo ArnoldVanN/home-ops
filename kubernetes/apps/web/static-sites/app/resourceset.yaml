@@ -19,7 +19,7 @@ spec:
       namespace: web
       repository: ghcr.io/arnoldvann/seer-docs
       host: seer.heraldly.app
-      tag: main-ff0515a-1797873380 # {"$imagepolicy": "flux-system:seer-docs:tag"}
+      tag: main-b2ac4e6-1797979167 # {"$imagepolicy": "flux-system:seer-docs:tag"}
   resources:
     - apiVersion: apps/v1
       kind: Deployment
