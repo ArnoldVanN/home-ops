@@ -97,8 +97,8 @@ spec:
               alerts:
                 - target: discord
             - key: seer-arnovannieuwenhuyzen-com
-              name: seer.arnovannieuwenhuyzen.com
-              url: https://seer.arnovannieuwenhuyzen.com/docs
+              name: seer.heraldly.app
+              url: https://seer.heraldly.app/docs
               interval: 5m
               failureThreshold: 3
               successThreshold: 2

@@ -30,6 +30,7 @@ spec:
       - arnovannieuwenhuyzen.com
       - greetvandewynckele.com
       - aquilahosting.com
+      - heraldly.app
     policy: sync
     txtOwnerId: home-ops
     txtPrefix: "k8s."

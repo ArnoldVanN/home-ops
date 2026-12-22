@@ -18,7 +18,7 @@ spec:
     - name: seer-docs
       namespace: web
       repository: ghcr.io/arnoldvann/seer-docs
-      host: seer.arnovannieuwenhuyzen.com
+      host: seer.heraldly.app
       tag: main-ff0515a-1797873380 # {"$imagepolicy": "flux-system:seer-docs:tag"}
   resources:
     - apiVersion: apps/v1
@@ -93,8 +93,8 @@ spec:
         imageRepositoryRef:
           name: << inputs.name >>
         filterTags:
-          pattern: '^main-[0-9a-f]+-(?P<ts>[0-9]+)$'
-          extract: '$ts'
+          pattern: "^main-[0-9a-f]+-(?P<ts>[0-9]+)$"
+          extract: "$ts"
         policy:
           numerical:
             order: asc
