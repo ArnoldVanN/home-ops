@@ -39,14 +39,14 @@ spec:
       scrape:
         enabled: true
         extraScrapeConfigs:
-          - job_name: seer
+          - job_name: argus
             kubernetes_sd_configs:
               - role: endpoints
                 namespaces:
                   names: [observability]
             relabel_configs:
               - source_labels: [__meta_kubernetes_service_name]
-                regex: seer-metrics
+                regex: argus-metrics
                 action: keep
               - source_labels: [__meta_kubernetes_endpoint_port_name]
                 regex: ops

@@ -2,7 +2,7 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: seer
+  name: argus
   annotations:
     external-dns.kubernetes.io/target: 3b83224e-a7be-4784-8b8d-bce9c10d1589.cfargotunnel.com
 spec:
@@ -15,7 +15,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: seer-web
+                name: argus-web
                 port:
                   name: http
     - host: status.aquilahosting.com
@@ -25,6 +25,6 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: seer-web
+                name: argus-web
                 port:
                   name: http

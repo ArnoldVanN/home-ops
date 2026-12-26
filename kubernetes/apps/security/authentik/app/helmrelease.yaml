@@ -11,7 +11,7 @@ spec:
   values:
     blueprints:
       secrets:
-        - authentik-blueprint-seer
+        - authentik-blueprint-argus
     authentik:
       postgresql:
         host: authentik-db-rw

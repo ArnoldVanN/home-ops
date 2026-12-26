@@ -2,11 +2,11 @@
 apiVersion: helm.toolkit.fluxcd.io/v2
 kind: HelmRelease
 metadata:
-  name: seer
+  name: argus
 spec:
   chartRef:
     kind: OCIRepository
-    name: seer
+    name: argus
   interval: 1h
   values:
     mode: combined
@@ -17,7 +17,7 @@ spec:
     podDisruptionBudget:
       enabled: false
     database:
-      existingSecret: seer-db-app
+      existingSecret: argus-db-app
       existingSecretKey: uri
     httpRoute:
       directRpc: false
@@ -30,11 +30,11 @@ spec:
               key: address
     auth:
       admin:
-        existingSecret: seer-admin
+        existingSecret: argus-admin
       oidc:
-        issuer: https://auth.arnovannieuwenhuyzen.com/application/o/seer/
-        clientId: seer
-        existingSecret: seer-oidc
+        issuer: https://auth.arnovannieuwenhuyzen.com/application/o/argus/
+        clientId: argus
+        existingSecret: argus-oidc
         allowedGroups: [authentik Admins]
         name: authentik
     config:
@@ -51,26 +51,26 @@ spec:
             homeUrl: https://arnovannieuwenhuyzen.com
             customCss: |
               :root {
-                --seer-bg: hsl(0 0% 100%);
-                --seer-surface: hsl(0 0% 100%);
-                --seer-subtle: hsl(0 0% 96.1%);
-                --seer-border: hsl(0 0% 89.8%);
-                --seer-text: hsl(0 0% 3.9%);
-                --seer-muted: hsl(0 0% 45.2%);
-                --seer-accent: hsl(276 100% 42.9%);
-                --seer-accent-foreground: hsl(270 99% 98%);
-                --seer-radius: 0;
+                --argus-bg: hsl(0 0% 100%);
+                --argus-surface: hsl(0 0% 100%);
+                --argus-subtle: hsl(0 0% 96.1%);
+                --argus-border: hsl(0 0% 89.8%);
+                --argus-text: hsl(0 0% 3.9%);
+                --argus-muted: hsl(0 0% 45.2%);
+                --argus-accent: hsl(276 100% 42.9%);
+                --argus-accent-foreground: hsl(270 99% 98%);
+                --argus-radius: 0;
               }
               @media (prefers-color-scheme: dark) {
                 :root {
-                  --seer-bg: hsl(0 0% 3.9%);
-                  --seer-surface: hsl(0 0% 9.1%);
-                  --seer-subtle: hsl(0 0% 14.9%);
-                  --seer-border: hsl(0 0% 13.5%);
-                  --seer-text: hsl(0 0% 98%);
-                  --seer-muted: hsl(0 0% 63%);
-                  --seer-accent: hsl(275 82% 37.9%);
-                  --seer-accent-foreground: hsl(270 99% 98%);
+                  --argus-bg: hsl(0 0% 3.9%);
+                  --argus-surface: hsl(0 0% 9.1%);
+                  --argus-subtle: hsl(0 0% 14.9%);
+                  --argus-border: hsl(0 0% 13.5%);
+                  --argus-text: hsl(0 0% 98%);
+                  --argus-muted: hsl(0 0% 63%);
+                  --argus-accent: hsl(275 82% 37.9%);
+                  --argus-accent-foreground: hsl(270 99% 98%);
                 }
               }
           endpoints:
@@ -96,9 +96,9 @@ spec:
                 - "[CERTIFICATE_EXPIRATION] > 168h"
               alerts:
                 - target: discord
-            - key: seer-arnovannieuwenhuyzen-com
-              name: seer.heraldly.app
-              url: https://seer.heraldly.app/docs
+            - key: argus-arguscloud-app
+              name: argus.arguscloud.app
+              url: https://argus.arguscloud.app/docs
               interval: 5m
               failureThreshold: 3
               successThreshold: 2
@@ -115,8 +115,8 @@ spec:
               url: http://greetvandewynckele-svc.web.svc.cluster.local
               interval: 1m
               conditions: ["[STATUS] == 200"]
-            - key: seer-docs
-              url: http://seer-docs-svc.web.svc.cluster.local
+            - key: argus-docs
+              url: http://argus-docs-svc.web.svc.cluster.local
               interval: 1m
               conditions: ["[STATUS] == 200"]
             - key: flux
@@ -129,14 +129,14 @@ spec:
               visibility: public
               defaultRange: 7d
               sections:
-                - { title: sites, endpoints: [arnovannieuwenhuyzen-com, greetvandewynckele-com, seer-arnovannieuwenhuyzen-com] }
+                - { title: sites, endpoints: [arnovannieuwenhuyzen-com, greetvandewynckele-com, argus-arguscloud-app] }
                 - { title: aquilahosting.com, endpoints: [aquila/aquila-website, aquila/aquila-community] }
             - key: cluster
               title: Cluster
               visibility: private
               sections:
-                - { title: sites, endpoints: [arnovannieuwenhuyzen-com, greetvandewynckele-com, seer-arnovannieuwenhuyzen-com] }
-                - { title: cluster, endpoints: [portfolio, greetvandewynckele, seer-docs, flux] }
+                - { title: sites, endpoints: [arnovannieuwenhuyzen-com, greetvandewynckele-com, argus-arguscloud-app] }
+                - { title: cluster, endpoints: [portfolio, greetvandewynckele, argus-docs, flux] }
         - key: aquila
           hosts: [status.aquilahosting.com]
           ui:
@@ -145,26 +145,26 @@ spec:
             homeUrl: https://aquilahosting.com
             customCss: |
               :root {
-                --seer-bg: hsl(210 24% 98%);
-                --seer-surface: hsl(0 0% 100%);
-                --seer-subtle: hsl(210 22% 94%);
-                --seer-border: hsl(214 20% 88%);
-                --seer-text: hsl(215 25% 21%);
-                --seer-muted: hsl(215 16% 42%);
-                --seer-accent: hsl(221 70% 47%);
-                --seer-accent-foreground: hsl(210 40% 98%);
-                --seer-radius: 0.75rem;
+                --argus-bg: hsl(210 24% 98%);
+                --argus-surface: hsl(0 0% 100%);
+                --argus-subtle: hsl(210 22% 94%);
+                --argus-border: hsl(214 20% 88%);
+                --argus-text: hsl(215 25% 21%);
+                --argus-muted: hsl(215 16% 42%);
+                --argus-accent: hsl(221 70% 47%);
+                --argus-accent-foreground: hsl(210 40% 98%);
+                --argus-radius: 0.75rem;
               }
               @media (prefers-color-scheme: dark) {
                 :root {
-                  --seer-bg: hsl(222.2 84% 4.9%);
-                  --seer-surface: hsl(222.2 84% 4.9%);
-                  --seer-subtle: hsl(217.2 32.6% 17.5%);
-                  --seer-border: hsl(217.2 32.6% 17.5%);
-                  --seer-text: hsl(210 40% 98%);
-                  --seer-muted: hsl(215 20.2% 65.1%);
-                  --seer-accent: hsl(224 71% 43%);
-                  --seer-accent-foreground: hsl(210 40% 98%);
+                  --argus-bg: hsl(222.2 84% 4.9%);
+                  --argus-surface: hsl(222.2 84% 4.9%);
+                  --argus-subtle: hsl(217.2 32.6% 17.5%);
+                  --argus-border: hsl(217.2 32.6% 17.5%);
+                  --argus-text: hsl(210 40% 98%);
+                  --argus-muted: hsl(215 20.2% 65.1%);
+                  --argus-accent: hsl(224 71% 43%);
+                  --argus-accent-foreground: hsl(210 40% 98%);
                 }
               }
           endpoints:

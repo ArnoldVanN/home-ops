@@ -2,7 +2,7 @@
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: OCIRepository
 metadata:
-  name: seer
+  name: argus
 spec:
   interval: 15m
   layerSelector:
@@ -10,4 +10,4 @@ spec:
     operation: copy
   ref:
     semver: ">=0.0.0"
-  url: oci://ghcr.io/arnoldvann/charts/seer
+  url: oci://ghcr.io/arnoldvann/charts/argus

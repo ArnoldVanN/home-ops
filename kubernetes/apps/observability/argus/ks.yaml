@@ -1,0 +1,19 @@
+---
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: argus
+spec:
+  dependsOn:
+    - name: cloudnative-pg
+      namespace: database
+  interval: 1h
+  path: ./kubernetes/apps/observability/argus/app
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
+    namespace: flux-system
+  targetNamespace: observability
+  timeout: 10m
+  wait: true

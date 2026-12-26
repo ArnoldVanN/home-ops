@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Secret
 metadata:
-  name: seer-oidc
+  name: argus-oidc
 stringData:
   client-secret: ENC[AES256_GCM,data:bEzqNKvXNZojh8gxQqsyDSLQpxESNMW2e1ofmpxqK1t21XdndG8XtT9/EO56t9i5VCgLEuy/AXQaZhB17tvkWA==,iv:b9iOqtZz1UW83N0PAUVi8dAsw0PiZRTnJU9SyuUQDTc=,tag:Z+EF1OZAb+QzPqD1TikxSQ==,type:str]
 sops:

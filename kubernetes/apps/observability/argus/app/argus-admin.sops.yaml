@@ -1,7 +1,7 @@
 apiVersion: v1
 kind: Secret
 metadata:
-  name: seer-admin
+  name: argus-admin
 stringData:
   username: ENC[AES256_GCM,data:22/oInw=,iv:Mrvo4H+1Q4i3LLqekMxRZW9Sfh6YEFFF2YXI5xDJyfk=,tag:PvurHMPsZWTlL7Pu1xIgXQ==,type:str]
   password: ENC[AES256_GCM,data:ENUvkESW/JlCsCW8LtupMedBqCZ9C7qEocVRf/lG5NE=,iv:j1zONvfAFKSD8RnjePzf9qrNDRlyDl57bSTl+t/aJRE=,tag:wVCAASIC+GFfVvt0UlGM8w==,type:str]
