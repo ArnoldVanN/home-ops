@@ -5,6 +5,5 @@ namespace: observability
 resources:
   - ./namespace.yaml
   - ./argus/ks.yaml
-  - ./seer/ks.yaml
   - ./victoria-metrics/ks.yaml
   - ./victoria-logs/ks.yaml

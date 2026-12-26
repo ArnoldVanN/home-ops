@@ -12,23 +12,6 @@ spec:
     initdb:
       database: argus
       owner: argus
-      # Copies the uptime history from before the rename from Seer, once, when
-      # the cluster is created.
-      import:
-        type: microservice
-        databases: [seer]
-        source:
-          externalCluster: seer-db
-  externalClusters:
-    - name: seer-db
-      connectionParameters:
-        host: seer-db-rw
-        user: seer
-        dbname: seer
-        sslmode: require
-      password:
-        name: seer-db-app
-        key: password
   storage:
     storageClass: local-path
     size: 5Gi
