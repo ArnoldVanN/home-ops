@@ -19,7 +19,7 @@ spec:
       namespace: web
       repository: ghcr.io/arnoldvann/argus-docs
       host: argus.arguscloud.app
-      tag: main-fe2cb5d-1798501917 # {"$imagepolicy": "flux-system:argus-docs:tag"}
+      tag: main-464322a-1798502112 # {"$imagepolicy": "flux-system:argus-docs:tag"}
   resources:
     - apiVersion: apps/v1
       kind: Deployment
